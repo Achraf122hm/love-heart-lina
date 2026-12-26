@@ -258,7 +258,7 @@ const playBtn = document.getElementById("playBtn");
 const fill = document.getElementById("fill");
 const cur = document.getElementById("cur");
 const START_AT = 135, TOTAL = 379;
-let musicOn = false, startedAt = 0;
+let musicOn = false, startedAt = 0, soundUnlocked = false;
 function fmt(s){ return Math.floor(s/60) + ":" + String(Math.floor(s%60)).padStart(2,"0"); }
 function startMusic(){
   if(musicOn) return;
@@ -274,10 +274,10 @@ function stopMusic(){
   document.getElementById("yt").innerHTML = "";
   musicOn = false; playBtn.textContent = "▶"; player.classList.remove("playing");
 }
-player.addEventListener("click", e => { e.stopPropagation(); musicOn ? stopMusic() : startMusic(); });
+player.addEventListener("pointerdown", e => e.stopPropagation());
+player.addEventListener("click", e => { e.stopPropagation(); soundUnlocked = true; musicOn ? stopMusic() : startMusic(); });
 // Browsers block sound autoplay: try now, and start on the first tap anywhere.
 startMusic();
-let soundUnlocked = false;
 document.addEventListener("pointerdown", () => {
   if(soundUnlocked) return;
   soundUnlocked = true;
